@@ -1,0 +1,36 @@
+:root {
+  direction: rtl;
+  text-align: start;
+  font-synthesis: none;
+}
+
+:root[dir="ltr"] {
+  direction: ltr;
+}
+
+/* Prefer logical properties (margin-inline, padding-inline, inset-inline)
+   over left/right so components work in both writing directions. */
+
+[dir="rtl"] {
+  text-align: start;
+}
+
+[dir="ltr"] {
+  text-align: start;
+}
+
+/* Keep user-generated mixed-direction content readable. */
+.bidi-isolate {
+  unicode-bidi: isolate;
+}
+
+.bidi-auto {
+  direction: auto;
+  unicode-bidi: plaintext;
+}
+
+/* URLs, IDs, and technical tokens should not inherit RTL character ordering. */
+.ltr-token {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
