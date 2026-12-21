@@ -4,7 +4,8 @@ import { enGB } from "./locales/en-GB.js";
 import type { LocaleDefinition } from "./types.js";
 
 export { APP_CONFIG };
-export type { SupportedLocale, LocaleDefinition } from "./types.js";
+export type { SupportedLocale } from "../core/app-config.js";
+export type { LocaleDefinition } from "./types.js";
 
 export const LOCALES: Record<SupportedLocale, LocaleDefinition> = {
   "ar-SA": arSA,
