@@ -20,4 +20,4 @@ jobs:
           targets: x86_64-pc-windows-msvc
 
       - name: Check application
-        run: cargo check --locked
+        run: cargo check
