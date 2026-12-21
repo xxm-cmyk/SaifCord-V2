@@ -16,34 +16,40 @@ SaifCord V2 is an independent desktop application built with **Rust + GPUI**. It
 
 ## Current status
 
-The repository now contains the first native GPUI window. This is a foundation only, not a functional Discord client yet.
+The repository contains the first native GPUI window and a Windows setup script. This is a development foundation, not a functional Discord client.
 
-## Requirements
+## Automatic setup on Windows
 
-- Rust stable via rustup.
-- Windows MSVC C++ Build Tools and a Windows 10/11 SDK.
-- A graphics driver supporting Direct3D 11.
-
-## Build on Windows
-
-Open **Developer PowerShell for Visual Studio** in the repository folder, then run:
+1. Install Git and clone this repository, or download the repository ZIP and extract it.
+2. Open PowerShell in the extracted repository folder.
+3. Run:
 
 ```powershell
-rustup update stable
-rustup target add x86_64-pc-windows-msvc
+Set-ExecutionPolicy -Scope Process Bypass
+.\scripts\setup.ps1
+```
+
+The setup script downloads Rust Stable if it is missing, installs the MSVC Rust target, offers to download Microsoft's C++ Build Tools and recommended Windows SDK components, then runs cargo fetch to download GPUI and all Rust dependencies.
+
+The C++ Build Tools download is large and requires administrator approval. It is needed to compile GPUI on Windows. If you skip it, Rust dependencies can still be downloaded, but the app cannot be compiled until the tools are installed.
+
+After setup, open **Developer PowerShell for Visual Studio** and run:
+
+```powershell
 cargo check
 cargo run
 ```
 
-The first build downloads GPUI and its Rust dependencies and compiles them. It can take noticeably longer than later builds.
+Run setup again whenever you want to refresh the Rust toolchain and fetch dependencies. Cargo reuses its local download cache.
 
 ## Main technology
 
 - [Rust](https://www.rust-lang.org/)
 - [GPUI](https://gpui.rs/)
-- [Official GPUI repository](https://github.com/zed-industries/gpui)
+- [GPUI installation guide](https://gpui.rs/docs/installation/)
+- [GPUI Windows requirements](https://gpui.rs/docs/platforms/windows/)
 
-GPUI is pre-1.0 and can introduce breaking changes. Keep `gpui` and `gpui_platform` versions aligned and update them together.
+GPUI is pre-1.0 and can introduce breaking changes. Keep gpui and gpui_platform versions aligned and upgrade them together.
 
 ## License and third-party notices
 
