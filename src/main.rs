@@ -27,16 +27,14 @@ fn main() -> eframe::Result<()> {
 }
 
 fn app_icon() -> egui::IconData {
-    let size = 64;
-    let mut rgba = Vec::with_capacity(size * size * 4);
-    for y in 0..size {
-        for x in 0..size {
-            let dx = x as f32 - 32.0;
-            let dy = y as f32 - 32.0;
-            let inside = dx * dx + dy * dy < 29.0 * 29.0;
-            let (r, g, b) = if inside { (82, 105, 245) } else { (15, 18, 27) };
-            rgba.extend_from_slice(&[r, g, b, if inside { 255 } else { 0 }]);
-        }
+    let image = image::load_from_memory(include_bytes!("../assets/saifcord.png"))
+        .expect("SaifCord application logo must be a valid PNG")
+        .into_rgba8();
+    let (width, height) = image.dimensions();
+
+    egui::IconData {
+        rgba: image.into_raw(),
+        width,
+        height,
     }
-    egui::IconData { rgba, width: size as u32, height: size as u32 }
 }
