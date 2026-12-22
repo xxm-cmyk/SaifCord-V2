@@ -144,6 +144,40 @@ impl SaifCordApp {
             });
     }
 
+    fn member_panel(&mut self, ctx: &egui::Context) {
+        if self.page != Page::Chat { return; }
+        egui::SidePanel::right("member_list")
+            .exact_width(190.0)
+            .resizable(false)
+            .frame(egui::Frame::new().fill(config::SIDEBAR).inner_margin(egui::Margin::same(14)))
+            .show(ctx, |ui| {
+                ui.label(RichText::new("ONLINE — 3").size(10.0).strong().color(config::MUTED));
+                ui.add_space(10.0);
+                for (name, status, mark) in [("Saif", "Playing locally", "S"), ("Nova", "Online", "N"), ("Pixel", "Building SaifCord", "P")] {
+                    ui.horizontal(|ui| {
+                        ui.add_sized([30.0, 30.0], egui::Button::new(RichText::new(mark).strong())
+                            .fill(config::PANEL).stroke(Stroke::NONE).corner_radius(10.0));
+                        ui.vertical(|ui| {
+                            ui.label(RichText::new(name).strong().size(12.0));
+                            ui.label(RichText::new(status).size(10.0).color(config::MUTED));
+                        });
+                    });
+                    ui.add_space(9.0);
+                }
+                ui.add_space(14.0);
+                ui.label(RichText::new("OFFLINE — 2").size(10.0).strong().color(config::MUTED));
+                ui.add_space(10.0);
+                for (name, mark) in [("Luma", "L"), ("Echo", "E")] {
+                    ui.horizontal(|ui| {
+                        ui.add_sized([30.0, 30.0], egui::Button::new(RichText::new(mark).strong())
+                            .fill(config::PANEL).stroke(Stroke::NONE).corner_radius(10.0));
+                        ui.label(RichText::new(name).color(config::MUTED).size(12.0));
+                    });
+                    ui.add_space(9.0);
+                }
+            });
+    }
+
     fn chat_page(&mut self, ui: &mut egui::Ui) {
         ui.horizontal(|ui| {
             ui.label(RichText::new("#").size(22.0).color(config::MUTED));
@@ -237,6 +271,7 @@ impl eframe::App for SaifCordApp {
         diagnostics::mark_first_render();
         self.server_rail(ctx);
         self.navigation_panel(ctx);
+        self.member_panel(ctx);
         egui::CentralPanel::default()
             .frame(egui::Frame::new().fill(config::BACKGROUND).inner_margin(egui::Margin::same(18)))
             .show(ctx, |ui| match self.page {
