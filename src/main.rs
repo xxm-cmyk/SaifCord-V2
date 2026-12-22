@@ -1,37 +1,28 @@
+mod app;
+mod config;
+mod diagnostics;
+
 use gpui::{
-    App, AppContext, Bounds, Context, IntoElement, ParentElement, QuitMode, Render, Styled,
-    TaskExt, Window, WindowBounds, WindowOptions, div, px, rgb, size,
+    App, AppContext, Bounds, QuitMode, TaskExt, WindowBounds, WindowOptions, px, size,
 };
 use gpui_platform::application;
 
-struct SaifCordApp;
-
-impl Render for SaifCordApp {
-    fn render(&mut self, _window: &mut Window, _cx: &mut Context<Self>) -> impl IntoElement {
-        div()
-            .size_full()
-            .flex()
-            .flex_col()
-            .items_center()
-            .justify_center()
-            .gap_2()
-            .bg(rgb(0x0b1020))
-            .text_color(rgb(0xf8fafc))
-            .child(div().text_2xl().child("SaifCord V2"))
-            .child(
-                div()
-                    .text_sm()
-                    .text_color(rgb(0x94a3b8))
-                    .child("Native foundation • Rust + GPUI"),
-            )
-    }
-}
+use app::SaifCordApp;
 
 fn main() {
+    diagnostics::begin();
+    diagnostics::mark("gpui_initialization");
+
     application()
         .with_quit_mode(QuitMode::LastWindowClosed)
         .run(|cx: &mut App| {
-            let bounds = Bounds::centered(None, size(px(960.0), px(640.0)), cx);
+            diagnostics::mark("application_ready");
+
+            let bounds = Bounds::centered(
+                None,
+                size(px(config::WINDOW_WIDTH), px(config::WINDOW_HEIGHT)),
+                cx,
+            );
 
             cx.open_window(
                 WindowOptions {
@@ -42,6 +33,7 @@ fn main() {
             )
             .detach_and_log_err(cx);
 
+            diagnostics::mark("window_open_requested");
             cx.activate(true);
         });
 }
