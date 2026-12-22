@@ -1,3 +1,5 @@
+use eframe::egui;
+
 pub const APP_NAME: &str = "SaifCord";
 pub const APP_VERSION: &str = env!("CARGO_PKG_VERSION");
 

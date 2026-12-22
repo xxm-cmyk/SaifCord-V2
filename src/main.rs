@@ -1,3 +1,5 @@
+use eframe::egui;
+
 mod app;
 mod config;
 mod diagnostics;
