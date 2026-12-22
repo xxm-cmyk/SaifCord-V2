@@ -7,3 +7,10 @@ publish = false
 [dependencies]
 gpui = "0.3.0"
 gpui_platform = "0.3.0"
+
+# Favor a compact release binary. This does not affect debug builds.
+[profile.release]
+opt-level = "s"
+lto = "thin"
+codegen-units = 1
+strip = true
