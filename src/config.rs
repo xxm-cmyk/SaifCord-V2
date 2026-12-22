@@ -1,14 +1,14 @@
-//! Small, compile-time application configuration.
-//!
-//! Keep startup configuration dependency-free. Runtime preferences will be
-//! introduced later, once the settings model exists.
-
-pub const APP_NAME: &str = "SaifCord V2";
+pub const APP_NAME: &str = "SaifCord";
 pub const APP_VERSION: &str = env!("CARGO_PKG_VERSION");
 
-pub const WINDOW_WIDTH: f32 = 960.0;
-pub const WINDOW_HEIGHT: f32 = 640.0;
+pub const WINDOW_WIDTH: f32 = 1180.0;
+pub const WINDOW_HEIGHT: f32 = 760.0;
 
-pub const COLOR_BACKGROUND: u32 = 0x0b1020;
-pub const COLOR_FOREGROUND: u32 = 0xf8fafc;
-pub const COLOR_MUTED: u32 = 0x94a3b8;
+pub const BACKGROUND: egui::Color32 = egui::Color32::from_rgb(15, 17, 24);
+pub const SIDEBAR: egui::Color32 = egui::Color32::from_rgb(19, 22, 31);
+pub const PANEL: egui::Color32 = egui::Color32::from_rgb(25, 29, 40);
+pub const PANEL_HOVER: egui::Color32 = egui::Color32::from_rgb(36, 42, 57);
+pub const ACCENT: egui::Color32 = egui::Color32::from_rgb(91, 111, 245);
+pub const TEXT: egui::Color32 = egui::Color32::from_rgb(238, 241, 250);
+pub const MUTED: egui::Color32 = egui::Color32::from_rgb(145, 153, 173);
+pub const GREEN: egui::Color32 = egui::Color32::from_rgb(72, 196, 139);

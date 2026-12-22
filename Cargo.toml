@@ -1,14 +1,13 @@
 [package]
-name = "saifcord-v2"
-version = "0.1.0-alpha"
+name = "saifcord"
+version = "0.2.0-alpha.1"
 edition = "2024"
 publish = false
+description = "A lightweight native desktop chat client"
 
 [dependencies]
-gpui = "0.3.0"
-gpui_platform = "0.3.0"
+eframe = { version = "0.31.1", default-features = false, features = ["default_fonts", "glow"] }
 
-# Favor a compact release binary. This does not affect debug builds.
 [profile.release]
 opt-level = "s"
 lto = "thin"
